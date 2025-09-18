@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Node.js
+node_modules/
+
+# Logs
+*.log
+
+# Direnv
+.direnv/
+.envrc.local
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn

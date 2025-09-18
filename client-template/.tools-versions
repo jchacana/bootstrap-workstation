@@ -1,0 +1,5 @@
+# Define runtime versions managed by asdf
+nodejs 20.11.1
+python 3.11.6
+java temurin-17.0.8+7
+golang 1.21.1

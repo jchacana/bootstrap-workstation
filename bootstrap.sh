@@ -70,7 +70,16 @@ alias ...="cd ../.."
 EOF
 fi
 
-### 5. Starship Config ###
+### 5. lsd Config (disable icons by default) ###
+mkdir -p ~/.config/lsd
+if [ ! -f ~/.config/lsd/config.yaml ]; then
+  cat <<'EOF' > ~/.config/lsd/config.yaml
+icons:
+  when: never
+EOF
+fi
+
+### 6. Starship Config ###
 mkdir -p ~/.config
 STARSHIP_CONFIG=~/.config/starship.toml
 if [ ! -f "$STARSHIP_CONFIG" ]; then
@@ -134,7 +143,7 @@ style = "cyan bold"
 EOF
 fi
 
-### 6. Docker Runtime (Colima) ###
+### 7. Docker Runtime (Colima) ###
 if ! colima status &>/dev/null; then
   echo "📦 Starting Colima..."
   colima start --cpu 4 --memory 8 --disk 60
@@ -142,14 +151,14 @@ else
   echo "✅ Colima already running."
 fi
 
-### 7. asdf Plugins ###
+### 8. asdf Plugins ###
 echo "📦 Adding common asdf plugins..."
 asdf plugin add nodejs || true
 asdf plugin add python || true
 asdf plugin add java || true
 asdf plugin add golang || true
 
-### 8. Client Template Info ###
+### 9. Client Template Info ###
 TEMPLATE_DIR="$HOME/dev/setup/workstation-bootstrap/client-template"
 CLIENTS_DIR="$HOME/clients"
 
@@ -166,4 +175,3 @@ else
 fi
 
 echo "🎉 Bootstrap complete!"
-
