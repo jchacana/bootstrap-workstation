@@ -159,7 +159,7 @@ asdf plugin add java || true
 asdf plugin add golang || true
 
 ### 9. Client Template Info ###
-TEMPLATE_DIR="$HOME/dev/setup/workstation-bootstrap/client-template"
+TEMPLATE_DIR="$HOME/dev/setup/bootstrap-workstation/client-template"
 CLIENTS_DIR="$HOME/clients"
 
 mkdir -p "$CLIENTS_DIR"
@@ -168,7 +168,7 @@ if [ -d "$TEMPLATE_DIR" ]; then
   echo "📦 Client template available at $TEMPLATE_DIR"
   echo "👉 To create a new client workspace:"
   echo "   mkdir -p ~/clients/acme-inc"
-  echo "   cp -r $TEMPLATE_DIR/* ~/clients/acme-inc/"
+  echo "   cp -r $TEMPLATE_DIR/. ~/clients/acme-inc/"
   echo "   cd ~/clients/acme-inc && direnv allow && asdf install"
 else
   echo "⚠️ No client template found in $TEMPLATE_DIR"
