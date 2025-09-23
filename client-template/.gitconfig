@@ -1,0 +1,6 @@
+# Client-specific git configuration
+# Edit this file with your client identity
+
+[user]
+  name = Your Name (Client)
+  email = your.email@client.com

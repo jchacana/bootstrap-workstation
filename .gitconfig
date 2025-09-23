@@ -1,0 +1,19 @@
+[user]
+  name = Your Name
+  email = your.personal@email.com
+
+[core]
+  editor = nvim
+  excludesfile = ~/.gitignore_global
+
+[alias]
+  st = status -sb
+  co = checkout
+  br = branch
+  ci = commit
+  lg = log --oneline --graph --decorate
+
+# Example client-specific include
+# Add one block like this for each client you onboard
+[includeIf "gitdir:~/clients/acme-inc/"]
+  path = ~/clients/acme-inc/.gitconfig

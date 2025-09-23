@@ -28,6 +28,24 @@ direnv allow
 asdf install
 ```
 
+Then edit `~/clients/<client-name>/.gitconfig` with your client identity
+
+### Git Configuration
+
+* **Global Git config** (`~/.gitconfig`)
+    Installed by `bootstrap.sh`. Contains your personal identity, aliases, and global ignore rules.
+It can include client-specific configs using `includeIf`
+
+* **Client-specific Git config** (`~/clients/<client-name>/.gitconfig`)
+    Each client folder includes its own `.gitconfig`.
+    Add an include block to your global config (only once per client):
+
+    ```ini
+    [includeIf "gitdir:~/clients/<client-name>/"]
+        path = ~/clients/<client-name>/.gitconfig
+    ```
+    This ensures that any repo inside the client folder uses the correct Git identity.
+
 ### Remove everything (use with caution)
 
 ```bash
